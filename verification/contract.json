@@ -1,0 +1,8 @@
+{
+  "scope": "在可信目录创建随机命名空文件并显式释放。标准库未提供独占创建，避免在不可信共享目录使用。未模拟断电、权限切换或并发路径替换。",
+  "domain": "0 至 34 字节的前缀，检查创建后清理、无效前缀不改变返回缓冲区。",
+  "mutant": [
+    "    if prefix.len == 0 || prefix.len > 32 { return \"invalid length\"; }",
+    "    if prefix.len == 0 || prefix.len >= 32 { return \"invalid length\"; }"
+  ]
+}
